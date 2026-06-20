@@ -1,7 +1,8 @@
 import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/session";
 import { redirect } from "next/navigation";
-import { Users, Briefcase, FileText, CheckCircle2 } from "lucide-react";
+import { Users, Briefcase, FileText } from "lucide-react";
+import UsersTable from "./UsersTable";
 
 export default async function AdminDashboard() {
   const session = await getSession();
@@ -25,6 +26,12 @@ export default async function AdminDashboard() {
     include: {
       recruiter: { select: { name: true } }
     }
+  });
+
+  // Fetch all users for User Management Table
+  const allUsers = await prisma.user.findMany({
+    orderBy: { createdAt: 'desc' },
+    select: { id: true, name: true, email: true, role: true, createdAt: true }
   });
 
   return (
@@ -131,6 +138,9 @@ export default async function AdminDashboard() {
           </div>
         </div>
       </div>
+
+      {/* User Management */}
+      <UsersTable users={allUsers} currentUserId={session.id} />
     </div>
   );
 }

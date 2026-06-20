@@ -25,7 +25,7 @@ export async function createJobAction(prevState: any, formData: FormData) {
     const parsed = jobSchema.safeParse(rawData);
 
     if (!parsed.success) {
-      return { error: parsed.error.errors[0].message };
+      return { error: (parsed.error as any).errors[0].message };
     }
 
     const job = await prisma.job.create({

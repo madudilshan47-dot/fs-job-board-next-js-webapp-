@@ -3,6 +3,7 @@ import { getSession } from "@/lib/session";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { Briefcase, Building2, MapPin, CalendarDays, ArrowRight } from "lucide-react";
+import StatusTimeline from "./StatusTimeline";
 
 export default async function CandidateDashboard() {
   const session = await getSession();
@@ -65,11 +66,11 @@ export default async function CandidateDashboard() {
             </Link>
           </div>
         ) : (
-          <div className="bg-white shadow-sm border border-gray-100 rounded-2xl overflow-hidden">
+          <div className="bg-white shadow-sm border border-gray-100 rounded-2xl overflow-hidden pb-8 md:pb-0">
             <ul className="divide-y divide-gray-100">
               {applications.map((app) => (
                 <li key={app.id} className="p-6 hover:bg-gray-50 transition-colors">
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-4">
                     <div className="flex-1">
                       <h3 className="text-lg font-bold text-gray-900 mb-1">{app.job.title}</h3>
                       <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600">
@@ -78,8 +79,8 @@ export default async function CandidateDashboard() {
                         <span className="flex items-center gap-1.5"><CalendarDays className="w-4 h-4" /> Applied {new Date(app.appliedAt).toLocaleDateString()}</span>
                       </div>
                     </div>
-                    <div>
-                      <StatusBadge status={app.status} />
+                    <div className="w-full md:w-auto md:min-w-[200px]">
+                      <StatusTimeline currentStatus={app.status} />
                     </div>
                   </div>
                 </li>
@@ -89,23 +90,5 @@ export default async function CandidateDashboard() {
         )}
       </div>
     </div>
-  );
-}
-
-function StatusBadge({ status }: { status: string }) {
-  const styles: Record<string, string> = {
-    APPLIED: "bg-blue-50 text-blue-700 border-blue-200",
-    SHORTLISTED: "bg-purple-50 text-purple-700 border-purple-200",
-    INTERVIEW: "bg-amber-50 text-amber-700 border-amber-200",
-    OFFERED: "bg-green-50 text-green-700 border-green-200",
-    REJECTED: "bg-red-50 text-red-700 border-red-200",
-  };
-
-  const css = styles[status] || "bg-gray-50 text-gray-700 border-gray-200";
-
-  return (
-    <span className={`px-3 py-1 text-xs font-semibold rounded-full border ${css}`}>
-      {status}
-    </span>
   );
 }

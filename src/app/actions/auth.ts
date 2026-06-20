@@ -19,7 +19,7 @@ export async function registerAction(prevState: any, formData: FormData) {
     const parsed = registerSchema.safeParse(rawData);
 
     if (!parsed.success) {
-      return { error: parsed.error.errors[0].message };
+      return { error: (parsed.error as any).errors[0].message };
     }
 
     const { name, email, password, role } = parsed.data;
@@ -70,7 +70,7 @@ export async function loginAction(prevState: any, formData: FormData) {
     const parsed = loginSchema.safeParse(rawData);
 
     if (!parsed.success) {
-      return { error: parsed.error.errors[0].message };
+      return { error: (parsed.error as any).errors[0].message };
     }
 
     const { email, password } = parsed.data;

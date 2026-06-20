@@ -1,12 +1,13 @@
 import { PrismaClient } from '@prisma/client';
-import { PrismaLibsql } from '@prisma/adapter-libsql';
+import { PrismaLibSql } from '@prisma/adapter-libsql';
 import { createClient } from '@libsql/client';
 
 const libsql = createClient({
   url: process.env.DATABASE_URL || 'file:./dev.db',
 });
 
-const adapter = new PrismaLibsql(libsql);
+// @ts-expect-error type mismatch between adapter and client versions
+const adapter = new PrismaLibSql(libsql);
 
 const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };
 
